@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>My jQuery Self-Study</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+</head>
+<body>
+  <h2>Self-Study: jQuery (Patiphan Phengpao)</h2>
+  <p id="demo">ข้อความตัวอย่างสำหรับทดสอบ jQuery</p>
+  <button id="btnHide">ซ่อนข้อความ</button>
+  <button id="btnShow">แสดงข้อความ</button>
+  <button id="btnToggle">สลับแสดง/ซ่อน</button>
+
+  <script>
+    $(document).ready(function(){
+      $("#btnHide").click(function(){ $("#demo").hide(); });
+      $("#btnShow").click(function(){ $("#demo").show(); });
+      $("#btnToggle").click(function(){ $("#demo").toggle(); });
+    });
+  </script>
+</body>
+</html>
