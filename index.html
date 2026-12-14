@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - CP373231 Lab04</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body {
+      scroll-behavior: smooth;
+    }
+    .hero-section {
+      background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+      color: white;
+      padding: 100px 0 80px;
+    }
+    .profile-avatar {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      object-position: top;
+      border: 5px solid rgba(255, 255, 255, 0.85);
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      transition: 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"><i class="bi bi-geo-alt-fill text-info"></i> My Profile</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#about">เกี่ยวกับฉัน</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">ทักษะ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lab04">ผลงาน Lab04</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section text-center">
+    <div class="container">
+      <img src="download.jpg" alt="Profile Avatar" class="rounded-circle profile-avatar mb-3 shadow">
+      <h1 class="display-5 fw-bold">สวัสดีครับ! ผมชื่อ ทีม (Team)</h1>
+      <p class="lead mb-4">รหัสนักศึกษา 673380462-6 | รายวิชา CP373231 Web Mapping Application</p>
+      <a href="#lab04" class="btn btn-light btn-lg px-4 fw-semibold text-primary shadow-sm">ดูผลงาน Lab04</a>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h2 class="fw-bold mb-3 text-primary">เกี่ยวกับฉัน (About Me)</h2>
+          <p class="text-muted fs-5">
+            นักศึกษาสาขาภูมิสารสนเทศศาสตร์ มหาวิทยาลัยขอนแก่น มีความสนใจด้านการพัฒนาเว็บแอปพลิเคชันแผนที่ (Web Mapping Application) การจัดการข้อมูลเชิงพื้นที่ และเทคโนโลยีเว็บสมัยใหม่
+          </p>
+          <ul class="list-group list-group-flush mt-3">
+            <li class="list-group-item"><i class="bi bi-person-badge text-primary me-2"></i><strong>รหัสนักศึกษา:</strong> 673380462-6</li>
+            <li class="list-group-item"><i class="bi bi-mortarboard text-primary me-2"></i><strong>สถาบัน:</strong> มหาวิทยาลัยขอนแก่น (Khon Kaen University)</li>
+            <li class="list-group-item"><i class="bi bi-code-slash text-primary me-2"></i><strong>รายวิชา:</strong> CP373231 Web Mapping Application</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm bg-light p-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-bullseye text-danger"></i> เป้าหมายการเรียนรู้ใน Lab04</h4>
+            <p class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>เข้าใจการจัดการ DOM และ Event Handling ด้วย jQuery</p>
+            <p class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>ออกแบบหน้าเว็บแบบ Responsive ด้วย Bootstrap 5 Grid</p>
+            <p class="mb-0"><i class="bi bi-check-circle-fill text-success me-2"></i>ใช้งาน GitHub และเผยแพร่เว็บไซต์ผ่าน GitHub Pages</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5 text-primary">ทักษะและเครื่องมือ (Skills)</h2>
+      <div class="row g-4 text-center">
+        <div class="col-md-3 col-sm-6">
+          <div class="card h-100 border-0 shadow-sm p-4 card-hover">
+            <i class="bi bi-filetype-html display-4 text-danger mb-3"></i>
+            <h5 class="fw-bold">HTML5 & CSS3</h5>
+            <p class="text-muted small mb-0">โครงสร้างหน้าเว็บและการตกแต่งสไตล์</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card h-100 border-0 shadow-sm p-4 card-hover">
+            <i class="bi bi-filetype-js display-4 text-warning mb-3"></i>
+            <h5 class="fw-bold">JavaScript & jQuery</h5>
+            <p class="text-muted small mb-0">การเขียนโปรแกรมโต้ตอบและจัดการ DOM</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card h-100 border-0 shadow-sm p-4 card-hover">
+            <i class="bi bi-bootstrap-fill display-4 text-primary mb-3"></i>
+            <h5 class="fw-bold">Bootstrap 5</h5>
+            <p class="text-muted small mb-0">การจัด Layout แบบ Grid และ Responsive</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card h-100 border-0 shadow-sm p-4 card-hover">
+            <i class="bi bi-github display-4 text-dark mb-3"></i>
+            <h5 class="fw-bold">Git & GitHub Pages</h5>
+            <p class="text-muted small mb-0">การจัดการ Version Control และโฮสต์เว็บไซต์</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lab04 Links Section -->
+  <section id="lab04" class="py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-4 text-primary">รวมผลงานปฏิบัติการครั้งที่ 4 (Lab04)</h2>
+      <p class="text-center text-muted mb-5">คลิกเพื่อเข้าชมไฟล์แบบฝึกหัดทั้งหมดใน Lab04</p>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm card-hover">
+            <div class="card-body">
+              <span class="badge bg-info text-dark mb-2">jQuery DOM</span>
+              <h5 class="card-title fw-bold">Lab04-1: DOM Manipulation</h5>
+              <p class="card-text text-muted">การเปลี่ยนแปลงข้อความ สี และเพิ่มรูปภาพด้วย jQuery Selector</p>
+            </div>
+            <div class="card-footer bg-white border-0 pb-3">
+              <a href="lab04-1.html" class="btn btn-outline-primary w-100">เปิดดู Lab04-1</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm card-hover">
+            <div class="card-body">
+              <span class="badge bg-success mb-2">jQuery Events</span>
+              <h5 class="card-title fw-bold">Lab04-2: Event Handlers</h5>
+              <p class="card-text text-muted">โปรแกรมคำนวณ เช็กจำนวนเฉพาะ เกมทายตัวเลข และเปลี่ยนสีพื้นหลัง</p>
+            </div>
+            <div class="card-footer bg-white border-0 pb-3">
+              <a href="lab04-2.html" class="btn btn-outline-primary w-100">เปิดดู Lab04-2</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm card-hover">
+            <div class="card-body">
+              <span class="badge bg-primary mb-2">Bootstrap Grid</span>
+              <h5 class="card-title fw-bold">Lab04-3: Grid Layout</h5>
+              <p class="card-text text-muted">ฝึกจัดหน้าเว็บด้วยระบบ 12 คอลัมน์ของ Bootstrap 5</p>
+            </div>
+            <div class="card-footer bg-white border-0 pb-3">
+              <a href="lab04-3.html" class="btn btn-outline-primary w-100">เปิดดู Lab04-3</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="bg-dark text-white text-center py-4">
+    <div class="container">
+      <p class="mb-1 fw-bold">673380462-6 | CP373231 Web Mapping Application</p>
+      <p class="small text-secondary mb-0">Created with Bootstrap 5 for Lab04 Assignment</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

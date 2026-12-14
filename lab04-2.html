@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+        <!-- ต้องไป load jQuery library เก็บไว้ใน js folder -->
+        <!-- ให้ไป download version ล่าสุด -->
+        <!-- <script src="js/jquery-3.4.1.js"></script> --> <!-- ปิดบรรทัดเดิมไว้ เพราะในโฟลเดอร์ js ยังไม่มีไฟล์นี้ -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script> <!-- ดึง jQuery จาก CDN ของ Google เหมือนใน lab04-1.html -->
+        <title>Lab04-2</title>
+		<script>
+            
+            // Exercise 1: แก้ code increment function ให้สมบูรณ์
+			function increment(){
+                // ให้เพิ่มเลขใน textbox ทีละ 1 ทุกครั้งที่กดปุ่ม "บวก 1"
+				// Note: Input ของ text box เป็น "string" by default
+				// ต้องทำการเปลี่ยนให้เป็นตัวเลขก่อน โดยคำสั่ง parseInt()
+                let currentVal = parseInt($("#incrementText").val());
+                $("#incrementText").val(currentVal + 1);
+			}
+            
+            //Exercise 2: เติม code addNumber function ให้สมบูรณ์
+			function addNumbers(){                
+                let n1 = parseFloat($("input[name='num1']").val());
+                let n2 = parseFloat($("input[name='num2']").val());
+                let sum = n1 + n2;
+                $("input[name='answer1']").val(sum);
+			}
+            
+            //Exercise 3: เติม code isPrime() function ให้สมบูรณ์
+			function isPrime(){
+				// จำนวนเฉพาะคือเลขเต็มบวกที่มีเลขที่หารมันลงแค่ 2 ตัว
+                // คือเลข 1 และ ตัวมันเอง 
+                // ใช้ % operator (Modulo) เพื่อ หารเอาเศษ.
+				// 20%12==8.
+                let num = parseInt($("input[name='numberPrime']").val());
+                let primeFlag = true;
+
+                if (isNaN(num) || num <= 1) {
+                    primeFlag = false;
+                } else {
+                    for (let i = 2; i < num; i++) {
+                        if (num % i == 0) {
+                            primeFlag = false;
+                            break;
+                        }
+                    }
+                }
+
+                if (primeFlag == true) {
+                    $("input[name='answer2']").val("Prime - จำนวนเฉพาะ");
+                } else {
+                    $("input[name='answer2']").val("Not Prime - ไม่ใช่จำนวนเฉพาะ");
+                }
+			}
+
+            //Exercise 4:
+			// randomNumber and  numberOfGuess are a Global variable
+			var randomNumber=Math.round(Math.random()*100);
+            var numberOfGuess = 0;
+			function checkGuess(){
+                // เกมทายตัวเลข ระหว่าง 0 - 100
+				// ถ้าใส่เลขที่สูงกว่า randomNumber ให้แสดงผลใน
+                // <p id="guessStatus"> ว่า "สูงเกิน"
+                // ถ้าใส่เลขที่ต่ำกว่า ให้แสดงผลว่า "ต่ำเกิน"
+				// ถ้าใส่เลขที่ถูกต้อง ให้แสดงผลว่า "ถูกต้อง!!" เป็นตัวหนาสีแดง (bold และ red)
+                let userGuess = parseInt($("#numberGuess").val());
+                numberOfGuess++;
+                $("#guessCounter").text(numberOfGuess);
+
+                if (userGuess > randomNumber) {
+                    $("#guessStatus").text("สูงเกิน").css({"color": "black", "font-weight": "normal"});
+                } else if (userGuess < randomNumber) {
+                    $("#guessStatus").text("ต่ำเกิน").css({"color": "black", "font-weight": "normal"});
+                } else if (userGuess == randomNumber) {
+                    $("#guessStatus").html("<b>ถูกต้อง!!</b>").css({"color": "red", "font-weight": "bold"});
+                }
+			}
+            
+            //Exercise 5:
+			// เปลี่ยนสี Background color ของ webpage
+            function backgroundForm(){
+                let selectedColor = $("input[name='backgroundRadio']:checked").val();
+                $("body").css("background-color", selectedColor);
+            }
+
+		</script>
+	</head>
+	<body>
+        <h1>Lab04-2</h1>
+		<h3>1. Increment บวกเพิ่มทีละ 1</h3>
+        <form id="incrementForm" onSubmit="return false;">
+			<input id="incrementButton" type="button" value="บวก 1" />
+			<input id="incrementText" type="text" value="0" style="width: 10em" />
+        </form>
+        <hr>
+		<h3>2. Add numbers</h3>
+		<form id="addNumbersForm" onSubmit="return false;">
+			<input type="text" name="num1" size="3"/> + <input type="text" name="num2" size="3"/> 
+			<input type="button" value="คำนวณ"/>
+			<input type="text" name="answer1"/>
+		</form>
+        <hr>
+		<h3>3. จำนวนเฉพาะ (Prime number)?</h3>
+		<form id="isPrimeForm" onSubmit="return false;">
+			<input type="text" size="3" name="numberPrime"/> 
+			<input type="button" value="จำนวนเฉพาะ?"/>
+			<input type="text" size="30" name="answer2"/>
+		</form>
+        <hr>
+		<h3>4. ทายตัวเลข 0-100?</h3>
+		<form id="numberGuessForm" onSubmit="return false;">
+			<input type="text" size="3" id="numberGuess" value=0 /> 
+			<input type="button" value="เดาเลย"/>
+            <p>เดาครั้งที่: <span id="guessCounter"></span></p>
+			<p id="guessStatus">status</p>
+		</form>
+        <hr>
+        <h3>5. Choose Background Color</h3>
+		<form id="backgroundForm" onSubmit="return false;">
+			<input type="radio" name="backgroundRadio" id="white" value="white" checked><label for="white">White</label>
+            <input type="radio" name="backgroundRadio" id="teal" value="teal"><label for="teal">Teal</label>
+            <input type="radio" name="backgroundRadio" id="grey"value="grey"><label for="grey">Grey</label>
+		</form>
+        <script>
+        // ใส่ Event Handlers ด้วย jQuery ตรงนี้
+        // 1. Increment
+            //$("#incrementForm input[type=button]").on("click",function(){increment();});
+            $("#incrementButton").on("click",function(){increment();});
+            
+        // 2. Add Numbers
+            $("#addNumbersForm input[type=button]").on("click", function(){ addNumbers(); });
+            
+        // 3. Prime Number
+            $("#isPrimeForm input[type=button]").on("click", function(){ isPrime(); });
+            
+        // 4. Random Number
+            $("#numberGuessForm input[type=button]").on("click", function(){ checkGuess(); });
+            
+        // 5. Background Color
+            $("#backgroundForm input[type=radio]").on("change", function(){ backgroundForm(); });
+            
+        </script>
+	</body>
+</html>
